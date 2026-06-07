@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: anura
+    env: node
+    buildCommand: yarn install
+    startCommand: yarn start
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SMS_PROVIDER
+        value: mock
+      - key: MPESA_API_URL
+        value: https://api.sandbox.vm.co.mz
